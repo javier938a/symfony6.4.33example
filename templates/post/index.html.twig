@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello PostController!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+{#
+    <h2>{{ dump(postall) }}</h2>
+    <h2>{{ dump(post0) }}<h2>
+    <h2>{{ dump(post) }}</h2>
+    <h2>{{ dump(post3) }}</h2>
+    <h2>{{ dump(custom_post) }}</h2>
+#}
+<section>
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Email address</label>
+        <input id="txt_correo" type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+    <div class="mb-3">
+        <label for="exampleFormControlTextarea1" class="form-label">Example textarea</label>
+        <textarea id="txt_descripcion" class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+    </div>
+    <div>
+        <button class="btn btn-primary" type="button" id="btn_enviar">enviar</button>
+    </div>
+</section>
+    
+  <section class="section">
+    <div class="row">
+      <div class="col-lg-12">
+
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Detalle Venta</h5>
+            <!-- Table with stripped rows -->
+            <div class="table-responsive" style="height: 50vh;">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Producto o servicio</th>
+                    <th scope="col">Presentacion</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Accion</th>
+                  </tr>
+                </thead>
+                <tbody id="table-productos-venta">
+
+                </tbody>
+                <tfoot>
+                  <tr>
+                      <th scope="row" colspan="5" style="text-align: right;">Total</th>
+                      <td id="total"></td>
+                      <input type="hidden" name="totalGravado" id="totalGravado" value="">
+                      <input type="hidden" name="totalIvaItem" id="totalIvaItem" value="">
+                      <input type="hidden" name="totalConIva" id="totalConIva" value="">
+                  </tr>
+              </tfoot>
+              </table>
+            </div>
+            <!-- End Table with stripped rows -->
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+    This friendly message is coming from:
+    <ul>
+        <li>Your controller at <code>/home/javier/phpejercicios/frekly/src/Controller/PostController.php</code></li>
+        <li>Your template at <code>/home/javier/phpejercicios/frekly/templates/post/index.html.twig</code></li>
+    </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/proces_post/proces_post.js') }}"></script>
+{% endblock %}
